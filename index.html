@@ -1,0 +1,2862 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WAYFARE — Travel & Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#f7f4ef;color:#1a1714;font-family:'Outfit',sans-serif;overflow-x:hidden}
+
+:root{
+  --cream:#f7f4ef;
+  --sand:#ede8df;
+  --warm:#d4c9b5;
+  --stone:#8c7e6a;
+  --earth:#3d2f1f;
+  --teal:#2a6b6b;
+  --teal-light:#e8f4f4;
+  --white:#ffffff;
+  --text:#1a1714;
+  --muted:#7a6e62;
+  --border:#e2dbd0;
+  --shadow:0 8px 40px rgba(61,47,31,.08);
+  --shadow-lg:0 20px 60px rgba(61,47,31,.12);
+}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--warm);border-radius:10px}
+
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  padding:0 6%;transition:all .4s ease;
+}
+header.scrolled{
+  background:rgba(247,244,239,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 20px rgba(61,47,31,.06);
+}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;letter-spacing:3px;
+  color:var(--earth);text-decoration:none;
+}
+.logo span{color:var(--teal)}
+
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  text-decoration:none;font-size:13px;font-weight:500;
+  color:var(--muted);letter-spacing:.8px;
+  transition:.25s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1.5px;background:var(--teal);transition:.3s;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-links a:hover::after{width:100%}
+
+.nav-actions{display:flex;gap:12px;align-items:center}
+.nav-btn-ghost{
+  background:transparent;border:1.5px solid var(--border);
+  padding:10px 20px;border-radius:8px;
+  font-size:13px;font-weight:500;color:var(--muted);
+  cursor:pointer;transition:.25s;font-family:'Outfit',sans-serif;
+}
+.nav-btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.nav-btn-solid{
+  background:var(--earth);color:var(--cream);
+  padding:11px 22px;border-radius:8px;
+  font-size:13px;font-weight:600;letter-spacing:.3px;
+  border:none;cursor:pointer;transition:.25s;
+  font-family:'Outfit',sans-serif;
+}
+.nav-btn-solid:hover{background:var(--teal);transform:translateY(-1px)}
+
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 7% 80px 8%;
+  position:relative;z-index:2;
+  background:var(--cream);
+}
+
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:28px;
+}
+.hero-label::before{
+  content:'';width:28px;height:1.5px;background:var(--teal);
+}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,6.5vw,88px);
+  font-weight:300;line-height:1.02;
+  letter-spacing:-1px;margin-bottom:28px;
+  color:var(--earth);
+}
+.hero h1 em{
+  font-style:italic;font-weight:600;
+  display:block;color:var(--teal);
+}
+
+.hero-desc{
+  font-size:16px;color:var(--muted);
+  max-width:440px;line-height:1.85;
+  margin-bottom:44px;font-weight:300;
+}
+
+.hero-search{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:6px;display:flex;
+  gap:6px;margin-bottom:44px;
+  box-shadow:var(--shadow);
+  max-width:520px;
+}
+.search-field{
+  flex:1;display:flex;flex-direction:column;
+  padding:10px 14px;
+}
+.search-field label{
+  font-size:10px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--stone);margin-bottom:4px;
+}
+.search-field input,.search-field select{
+  background:transparent;border:none;outline:none;
+  font-size:14px;font-weight:500;color:var(--earth);
+  font-family:'Outfit',sans-serif;cursor:pointer;
+}
+.search-field input::placeholder{color:var(--warm)}
+.search-divider{width:1px;background:var(--border);margin:8px 0}
+.search-btn{
+  background:var(--teal);color:#fff;
+  padding:14px 22px;border-radius:10px;
+  border:none;cursor:pointer;font-size:20px;
+  transition:.25s;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.search-btn:hover{background:var(--earth);transform:scale(1.05)}
+
+.hero-trust{display:flex;align-items:center;gap:20px}
+.avatars{display:flex}
+.avatars img{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--white);margin-left:-10px;
+  object-fit:cover;
+}
+.avatars img:first-child{margin-left:0}
+.trust-text{font-size:13px;color:var(--muted)}
+.trust-text strong{color:var(--earth);font-weight:600}
+
+.hero-right{position:relative;overflow:hidden}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(.92) brightness(.96);
+}
+.hero-right::before{
+  content:'';position:absolute;
+  left:0;top:0;bottom:0;width:80px;
+  background:linear-gradient(to right,var(--cream),transparent);
+  z-index:1;
+}
+
+.hero-card{
+  position:absolute;z-index:2;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:16px;padding:18px 22px;
+  box-shadow:var(--shadow-lg);
+  animation:floatCard 5s ease-in-out infinite;
+}
+.hero-card1{bottom:22%;left:5%}
+.hero-card2{top:18%;right:8%;animation-delay:.8s}
+
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.card-eyebrow{font-size:10px;color:var(--stone);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.card-val{font-size:20px;font-weight:700;color:var(--earth);line-height:1;margin-bottom:3px}
+.card-sub{font-size:12px;color:var(--muted)}
+.card-icon{font-size:26px;margin-bottom:8px}
+
+.stats-bar{
+  background:var(--earth);
+  padding:36px 8%;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.stat-item{text-align:center;position:relative}
+.stat-item::after{
+  content:'';position:absolute;right:0;top:20%;bottom:20%;
+  width:1px;background:rgba(255,255,255,.12);
+}
+.stat-item:last-child::after{display:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:600;color:var(--cream);
+  line-height:1;margin-bottom:6px;
+}
+.stat-label{font-size:12px;color:rgba(247,244,239,.55);letter-spacing:1px;text-transform:uppercase}
+
+.section{padding:110px 8%}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:18px;
+}
+.section-eyebrow::before{content:'';width:24px;height:1.5px;background:var(--teal)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,62px);
+  font-weight:300;line-height:1.05;
+  letter-spacing:-.5px;color:var(--earth);
+  margin-bottom:16px;
+}
+.section-title em{font-style:italic;font-weight:600;color:var(--teal)}
+.section-desc{font-size:15px;color:var(--muted);line-height:1.8;max-width:520px;font-weight:300}
+
+.destinations-header{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:24px;
+}
+.view-all{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--teal);
+  text-decoration:none;letter-spacing:.3px;
+  transition:.25s;
+}
+.view-all:hover{gap:14px}
+
+.dest-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  grid-template-rows:320px 260px;
+  gap:16px;
+}
+.dest-card{
+  border-radius:18px;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.dest-card:first-child{grid-row:span 2}
+.dest-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+  filter:brightness(.85) saturate(.9);
+}
+.dest-card:hover img{transform:scale(1.06)}
+.dest-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,23,20,.75) 0%,transparent 50%);
+  transition:.3s;
+}
+.dest-card:hover .dest-overlay{background:linear-gradient(to top,rgba(26,23,20,.85) 0%,transparent 45%)}
+
+.dest-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:24px;
+}
+.dest-country{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(247,244,239,.65);margin-bottom:6px;
+}
+.dest-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:600;color:var(--cream);
+  margin-bottom:10px;line-height:1;
+}
+.dest-card:first-child .dest-name{font-size:42px}
+.dest-meta{
+  display:flex;gap:14px;align-items:center;
+}
+.dest-price{
+  font-size:14px;font-weight:600;color:var(--cream);
+}
+.dest-price span{font-size:11px;color:rgba(247,244,239,.6);font-weight:400}
+.dest-rating{
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;color:rgba(247,244,239,.7);
+}
+.dest-tag{
+  position:absolute;top:16px;left:16px;
+  padding:5px 12px;border-radius:999px;
+  font-size:11px;font-weight:600;letter-spacing:.5px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  color:#fff;border:1px solid rgba(255,255,255,.25);
+}
+.dest-arrow{
+  position:absolute;top:16px;right:16px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:16px;
+  opacity:0;transform:translateY(-4px);
+  transition:.3s;
+}
+.dest-card:hover .dest-arrow{opacity:1;transform:translateY(0)}
+
+.exp-section{background:var(--sand)}
+
+.exp-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:56px;
+}
+.exp-card{
+  background:var(--white);border-radius:18px;
+  overflow:hidden;border:1px solid var(--border);
+  transition:all .35s ease;cursor:pointer;
+}
+.exp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+
+.exp-img{height:220px;overflow:hidden;position:relative}
+.exp-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:saturate(.9)}
+.exp-card:hover .exp-img img{transform:scale(1.05)}
+.exp-cat{
+  position:absolute;bottom:14px;left:14px;
+  padding:5px 12px;border-radius:999px;
+  background:var(--white);
+  font-size:11px;font-weight:600;color:var(--teal);letter-spacing:.5px;
+}
+.exp-body{padding:22px}
+.exp-loc{
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;color:var(--stone);margin-bottom:10px;letter-spacing:.5px;
+}
+.exp-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;color:var(--earth);
+  margin-bottom:8px;line-height:1.2;
+}
+.exp-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:18px;font-weight:300}
+.exp-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:16px;border-top:1px solid var(--border);
+}
+.exp-price{font-size:20px;font-weight:700;color:var(--earth)}
+.exp-price span{font-size:12px;color:var(--muted);font-weight:400}
+.exp-dur{
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;color:var(--stone);
+}
+.exp-book{
+  background:var(--teal);color:#fff;
+  padding:9px 18px;border-radius:8px;
+  font-size:12px;font-weight:600;border:none;cursor:pointer;
+  transition:.25s;font-family:'Outfit',sans-serif;
+}
+.exp-book:hover{background:var(--earth)}
+
+.why-section{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  padding:110px 8%;
+}
+.why-imgs{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.why-img{border-radius:16px;overflow:hidden}
+.why-img img{width:100%;height:240px;object-fit:cover;display:block;filter:saturate(.88)}
+.why-img:first-child{margin-top:32px}
+.why-img:last-child{margin-top:-32px}
+
+.why-features{margin-top:40px;display:flex;flex-direction:column;gap:28px}
+.why-feat{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:20px;border-radius:14px;border:1px solid transparent;
+  transition:.3s;cursor:default;
+}
+.why-feat:hover{background:var(--white);border-color:var(--border);box-shadow:var(--shadow)}
+.feat-icon{
+  width:46px;height:46px;border-radius:12px;
+  background:var(--teal-light);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.feat-title{font-size:16px;font-weight:600;color:var(--earth);margin-bottom:5px}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+
+.testi-section{background:var(--sand)}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:56px;
+}
+.testi-card{
+  background:var(--white);border-radius:18px;
+  padding:30px;border:1px solid var(--border);
+  transition:.3s;
+}
+.testi-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:transparent}
+.testi-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;color:var(--warm);line-height:1;
+  margin-bottom:14px;
+}
+.testi-text{
+  font-size:14px;color:var(--muted);line-height:1.8;
+  margin-bottom:22px;font-weight:300;font-style:italic;
+}
+.testi-dest{
+  font-size:11px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--teal);margin-bottom:20px;
+}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{
+  width:44px;height:44px;border-radius:50%;
+  object-fit:cover;border:2px solid var(--border);
+}
+.testi-name{font-size:14px;font-weight:600;color:var(--earth)}
+.testi-handle{font-size:12px;color:var(--stone)}
+
+.nl-section{
+  background:var(--earth);
+  padding:100px 8%;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.nl-section::before{
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  background:rgba(42,107,107,.2);
+  right:-100px;bottom:-100px;
+}
+.nl-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(247,244,239,.5);
+  margin-bottom:20px;
+}
+.nl-label::before{content:'';width:24px;height:1px;background:rgba(247,244,239,.3)}
+.nl-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,58px);
+  font-weight:300;color:var(--cream);
+  line-height:1.05;margin-bottom:16px;letter-spacing:-.5px;
+}
+.nl-title em{font-style:italic;font-weight:600}
+.nl-desc{font-size:15px;color:rgba(247,244,239,.55);line-height:1.8;font-weight:300}
+
+.nl-form-wrap{position:relative;z-index:1}
+.nl-perks{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.nl-perk{
+  display:flex;align-items:center;gap:12px;
+  font-size:14px;color:rgba(247,244,239,.7);font-weight:300;
+}
+.perk-check{
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(42,107,107,.4);color:var(--teal-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;flex-shrink:0;
+}
+.nl-input-wrap{
+  display:flex;gap:10px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:6px;
+}
+.nl-input-wrap input{
+  flex:1;background:transparent;border:none;outline:none;
+  padding:12px 14px;font-size:14px;
+  color:var(--cream);font-family:'Outfit',sans-serif;
+}
+.nl-input-wrap input::placeholder{color:rgba(247,244,239,.3)}
+.nl-submit{
+  background:var(--teal);color:#fff;
+  padding:13px 24px;border-radius:8px;
+  font-size:13px;font-weight:600;border:none;cursor:pointer;
+  transition:.25s;white-space:nowrap;font-family:'Outfit',sans-serif;
+}
+.nl-submit:hover{background:#3d8a8a}
+
+footer{
+  background:#100e0b;
+  padding:72px 8% 28px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:50px;margin-bottom:56px;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;letter-spacing:3px;
+  color:var(--cream);margin-bottom:16px;display:block;
+}
+.footer-logo span{color:var(--teal)}
+.footer-about{font-size:13px;color:rgba(247,244,239,.4);line-height:1.8;margin-bottom:24px;font-weight:300}
+.footer-socials{display:flex;gap:10px}
+.soc{
+  width:38px;height:38px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(247,244,239,.4);font-size:14px;cursor:pointer;
+  transition:.25s;text-decoration:none;
+}
+.soc:hover{border-color:var(--teal);color:var(--teal)}
+
+.footer-col h5{
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(247,244,239,.35);font-weight:600;margin-bottom:20px;
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:11px}
+.footer-col a{
+  font-size:13px;color:rgba(247,244,239,.45);
+  text-decoration:none;transition:.2s;font-weight:300;
+}
+.footer-col a:hover{color:var(--cream)}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:24px;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:14px;
+}
+.footer-copy{font-size:12px;color:rgba(247,244,239,.3)}
+.footer-badges{display:flex;gap:8px}
+.badge-item{
+  padding:5px 12px;border-radius:5px;
+  border:1px solid rgba(255,255,255,.08);
+  font-size:11px;color:rgba(247,244,239,.3);
+}
+
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(26,23,20,.7);
+  z-index:500;opacity:0;pointer-events:none;
+  transition:.3s;backdrop-filter:blur(6px);
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  position:fixed;top:50%;left:50%;z-index:501;
+  transform:translate(-50%,-50%) scale(.95);
+  background:var(--white);border-radius:24px;
+  width:min(560px,92vw);
+  transition:all .3s cubic-bezier(.25,.1,.25,1);
+  opacity:0;pointer-events:none;overflow:hidden;
+}
+.modal.open{opacity:1;pointer-events:all;transform:translate(-50%,-50%) scale(1)}
+.modal-img{height:220px;overflow:hidden;position:relative}
+.modal-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.modal-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,23,20,.5),transparent);
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;z-index:1;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(8px);
+  border:none;color:#fff;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-body{padding:28px 32px 32px}
+.modal-tag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:600;color:var(--earth);
+  margin-bottom:12px;
+}
+.modal-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:22px;font-weight:300}
+.modal-details{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin-bottom:26px;
+}
+.modal-det{
+  background:var(--cream);border-radius:10px;
+  padding:12px;text-align:center;
+}
+.modal-det-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--stone);margin-bottom:4px}
+.modal-det-val{font-size:16px;font-weight:600;color:var(--earth)}
+.modal-actions{display:flex;gap:10px}
+.modal-btn-main{
+  flex:1;background:var(--teal);color:#fff;
+  padding:14px;border-radius:10px;font-size:14px;
+  font-weight:600;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:.25s;
+}
+.modal-btn-main:hover{background:var(--earth)}
+.modal-btn-sec{
+  background:var(--cream);color:var(--earth);
+  padding:14px 20px;border-radius:10px;font-size:14px;
+  font-weight:500;border:1px solid var(--border);cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:.25s;
+}
+.modal-btn-sec:hover{background:var(--sand)}
+
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:600;
+  background:var(--earth);color:var(--cream);
+  padding:14px 20px;border-radius:12px;
+  font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateY(10px);
+  transition:all .3s;pointer-events:none;
+  box-shadow:0 8px 30px rgba(61,47,31,.25);
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{height:480px;order:-1}
+  .hero-right::before{display:none}
+  .hero-left{padding:140px 7% 60px}
+  .why-section{grid-template-columns:1fr}
+  .nl-section{grid-template-columns:1fr;gap:40px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .dest-card:first-child{grid-row:auto;grid-column:span 2}
+  .testi-grid,.exp-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .dest-grid{grid-template-columns:1fr}
+  .dest-card:first-child{grid-column:auto}
+  .exp-grid,.testi-grid{grid-template-columns:1fr}
+  .why-imgs{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .modal-details{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <span id="toastIcon">✓</span>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-img">
+    <img id="modalImg" src="" alt="">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="modal-tag" id="modalTag"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-details">
+      <div class="modal-det"><div class="modal-det-label">Duration</div><div class="modal-det-val" id="modalDur"></div></div>
+      <div class="modal-det"><div class="modal-det-label">Price</div><div class="modal-det-val" id="modalPrice"></div></div>
+      <div class="modal-det"><div class="modal-det-label">Rating</div><div class="modal-det-val" id="modalRating"></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-main" onclick="bookNow()">Book This Trip →</button>
+      <button class="modal-btn-sec" onclick="closeModal()">Save for Later</button>
+    </div>
+  </div>
+</div>
+
+<header id="header">
+  <nav>
+    <a href="#" class="logo">WAY<span>FARE</span></a>
+    <ul class="nav-links">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn-ghost">Log in</button>
+      <button class="nav-btn-solid">Plan a Trip</button>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-label">Award-Winning Travel Agency</div>
+    <h1>
+      Discover the
+      <em>World,</em>
+      Your Way.
+    </h1>
+    <p class="hero-desc">From sun-soaked coasts to ancient mountain trails — we craft deeply personal travel experiences that stay with you forever.</p>
+
+    <div class="hero-search">
+      <div class="search-field">
+        <label>Destination</label>
+        <input type="text" placeholder="Where to?">
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <label>When</label>
+        <input type="text" placeholder="Add dates">
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <label>Travellers</label>
+        <select>
+          <option>1 person</option>
+          <option>2 people</option>
+          <option>3–4 people</option>
+          <option>Group 5+</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="showToast('🔍','Searching experiences...')">⌕</button>
+    </div>
+
+    <div class="hero-trust">
+      <div class="avatars">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="">
+      </div>
+      <div class="trust-text">
+        Trusted by <strong>50,000+</strong> travellers worldwide · ★ 4.9/5
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1800&auto=format&fit=crop" alt="Travel Hero">
+    <div class="hero-card hero-card1">
+      <div class="card-icon">✈️</div>
+      <div class="card-eyebrow">Just Booked</div>
+      <div class="card-val">Santorini, Greece</div>
+      <div class="card-sub">12 travellers · 7 days</div>
+    </div>
+    <div class="hero-card hero-card2">
+      <div class="card-eyebrow">Most Popular</div>
+      <div class="card-val">Bali Retreat</div>
+      <div class="card-sub">★ 4.9 · From $1,299</div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">120+</div>
+    <div class="stat-label">Destinations</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">50K+</div>
+    <div class="stat-label">Happy Travellers</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">14yr</div>
+    <div class="stat-label">Experience</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+</div>
+
+<section class="section" id="destinations">
+  <div class="destinations-header">
+    <div>
+      <div class="section-eyebrow reveal">Top Destinations</div>
+      <h2 class="section-title reveal">Where Will You Go <em>Next?</em></h2>
+    </div>
+    <a href="#" class="view-all reveal">View all destinations →</a>
+  </div>
+
+  <div class="dest-grid">
+    <div class="dest-card reveal" onclick="openModal('Santorini, Greece','Europe','An iconic island of white-washed buildings, volcanic beaches and world-class sunsets. Santorini is the crown jewel of the Aegean Sea — a destination that exceeds every expectation.','7 Days','$1,899','5.0 ★','https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=1200&auto=format&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=1200&auto=format&fit=crop" alt="Santorini">
+      <div class="dest-overlay"></div>
+      <span class="dest-tag">Most Popular</span>
+      <div class="dest-arrow">↗</div>
+      <div class="dest-info">
+        <div class="dest-country">Greece · Europe</div>
+        <div class="dest-name">Santorini</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,899 <span>/ person</span></div>
+          <div class="dest-rating">★ 5.0 (842)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" onclick="openModal('Bali, Indonesia','Asia Pacific','Bali is an island of extraordinary beauty — from terraced rice paddies to ancient temples and a deeply spiritual culture that draws the soul inward.','10 Days','$1,299','4.9 ★','https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop" alt="Bali">
+      <div class="dest-overlay"></div>
+      <span class="dest-tag">Trending</span>
+      <div class="dest-arrow">↗</div>
+      <div class="dest-info">
+        <div class="dest-country">Indonesia · Asia</div>
+        <div class="dest-name">Bali</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,299 <span>/ person</span></div>
+          <div class="dest-rating">★ 4.9 (1,204)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" onclick="openModal('Machu Picchu, Peru','South America','The lost city of the Incas, perched high in the Andes Mountains. Machu Picchu is an archaeological wonder that fills every visitor with awe and a deep sense of human history.','8 Days','$2,199','4.8 ★','https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=1200&auto=format&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=1200&auto=format&fit=crop" alt="Machu Picchu">
+      <div class="dest-overlay"></div>
+      <span class="dest-tag">Adventure</span>
+      <div class="dest-arrow">↗</div>
+      <div class="dest-info">
+        <div class="dest-country">Peru · South America</div>
+        <div class="dest-name">Machu Picchu</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $2,199 <span>/ person</span></div>
+          <div class="dest-rating">★ 4.8 (693)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" onclick="openModal('Kyoto, Japan','Asia','Ancient temples, bamboo groves and tea houses draped in cherry blossoms. Kyoto is Japan preserved — a city where every street corner tells a thousand-year story.','9 Days','$1,799','4.9 ★','https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1200&auto=format&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1200&auto=format&fit=crop" alt="Kyoto">
+      <div class="dest-overlay"></div>
+      <div class="dest-arrow">↗</div>
+      <div class="dest-info">
+        <div class="dest-country">Japan · Asia</div>
+        <div class="dest-name">Kyoto</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,799 <span>/ person</span></div>
+          <div class="dest-rating">★ 4.9 (519)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" onclick="openModal('Amalfi Coast, Italy','Europe','A breathtaking stretch of Mediterranean coastline where cliffside villages, turquoise waters and the scent of lemon groves combine into one perfect dream.','6 Days','$1,649','4.8 ★','https://images.unsplash.com/photo-1533165989636-b78f3e3d1649?q=80&w=1200&auto=format&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1533165989636-b78f3e3d1649?q=80&w=1200&auto=format&fit=crop" alt="Amalfi">
+      <div class="dest-overlay"></div>
+      <span class="dest-tag">New</span>
+      <div class="dest-arrow">↗</div>
+      <div class="dest-info">
+        <div class="dest-country">Italy · Europe</div>
+        <div class="dest-name">Amalfi Coast</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,649 <span>/ person</span></div>
+          <div class="dest-rating">★ 4.8 (388)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section exp-section" id="experiences">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:0">
+    <div>
+      <div class="section-eyebrow reveal">Curated for You</div>
+      <h2 class="section-title reveal">Unique <em>Experiences</em></h2>
+      <p class="section-desc reveal">Hand-crafted journeys designed around what moves you — culture, adventure, relaxation, or all three.</p>
+    </div>
+    <a href="#" class="view-all reveal">Browse all →</a>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?q=80&w=800&auto=format&fit=crop" alt="Safari">
+        <div class="exp-cat">Wildlife</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 Kenya, Africa</div>
+        <div class="exp-name">Masai Mara Safari & Lodge</div>
+        <div class="exp-desc">Witness the Great Migration up close. Private game drives, luxury tented camps and breathtaking savanna sunrises.</div>
+        <div class="exp-footer">
+          <div><div class="exp-price">$3,499 <span>/ person</span></div></div>
+          <div class="exp-dur">⏱ 8 days</div>
+          <button class="exp-book" onclick="showToast('🦁','Safari added to wishlist!')">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=800&auto=format&fit=crop" alt="Alpine">
+        <div class="exp-cat">Adventure</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 Swiss Alps, Switzerland</div>
+        <div class="exp-name">Alpine Trekking & Wellness Retreat</div>
+        <div class="exp-desc">Challenge yourself on iconic alpine trails by day, then unwind in thermal spas with panoramic mountain views.</div>
+        <div class="exp-footer">
+          <div><div class="exp-price">$2,899 <span>/ person</span></div></div>
+          <div class="exp-dur">⏱ 7 days</div>
+          <button class="exp-book" onclick="showToast('🏔️','Alps trip added to wishlist!')">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop" alt="Maldives">
+        <div class="exp-cat">Relaxation</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 Maldives, Indian Ocean</div>
+        <div class="exp-name">Overwater Villa Escape</div>
+        <div class="exp-desc">Crystal waters beneath your villa floor, private coral reefs and butler service in paradise. Pure seclusion.</div>
+        <div class="exp-footer">
+          <div><div class="exp-price">$4,299 <span>/ person</span></div></div>
+          <div class="exp-dur">⏱ 6 days</div>
+          <button class="exp-book" onclick="showToast('🌊','Maldives trip added to wishlist!')">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?q=80&w=800&auto=format&fit=crop" alt="Morocco">
+        <div class="exp-cat">Culture</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 Marrakech, Morocco</div>
+        <div class="exp-name">Imperial Cities Cultural Tour</div>
+        <div class="exp-desc">Wander through ancient medinas, spice souks and royal palaces. A sensory journey through Morocco's golden history.</div>
+        <div class="exp-footer">
+          <div><div class="exp-price">$1,599 <span>/ person</span></div></div>
+          <div class="exp-dur">⏱ 9 days</div>
+          <button class="exp-book" onclick="showToast('🕌','Morocco tour added to wishlist!')">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=800&auto=format&fit=crop" alt="Norway">
+        <div class="exp-cat">Nature</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 Tromsø, Norway</div>
+        <div class="exp-name">Northern Lights Expedition</div>
+        <div class="exp-desc">Chase the aurora borealis across frozen fjords. Dog sledding, reindeer encounters and glowing Arctic skies await.</div>
+        <div class="exp-footer">
+          <div><div class="exp-price">$2,499 <span>/ person</span></div></div>
+          <div class="exp-dur">⏱ 5 days</div>
+          <button class="exp-book" onclick="showToast('🌌','Norway trip added to wishlist!')">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=800&auto=format&fit=crop" alt="Amalfi">
+        <div class="exp-cat">Luxury</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 Tuscany, Italy</div>
+        <div class="exp-name">Private Vineyard & Villa Stay</div>
+        <div class="exp-desc">Private wine tastings, truffle hunting, cooking classes with Michelin chefs and hilltop sunsets over rolling vineyards.</div>
+        <div class="exp-footer">
+          <div><div class="exp-price">$3,799 <span>/ person</span></div></div>
+          <div class="exp-dur">⏱ 7 days</div>
+          <button class="exp-book" onclick="showToast('🍷','Tuscany trip added to wishlist!')">Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="why">
+  <div class="why-imgs reveal">
+    <div class="why-img"><img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=800&auto=format&fit=crop" alt="Travel"></div>
+    <div class="why-img"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=800&auto=format&fit=crop" alt="Nature"></div>
+    <div class="why-img"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=800&auto=format&fit=crop" alt="Mountains"></div>
+    <div class="why-img"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800&auto=format&fit=crop" alt="Flight"></div>
+  </div>
+  <div>
+    <div class="section-eyebrow reveal">Why Choose Us</div>
+    <h2 class="section-title reveal">Travel Designed <em>Around You</em></h2>
+    <p class="section-desc reveal">We don't sell packages — we craft journeys. Every trip is built around your rhythm, your curiosity, and your dream.</p>
+    <div class="why-features">
+      <div class="why-feat reveal">
+        <div class="feat-icon">🧭</div>
+        <div>
+          <div class="feat-title">Expert Local Guides</div>
+          <div class="feat-desc">Every destination comes with a vetted local expert who opens doors no guidebook can — hidden restaurants, secret viewpoints and authentic encounters.</div>
+        </div>
+      </div>
+      <div class="why-feat reveal">
+        <div class="feat-icon">🛡️</div>
+        <div>
+          <div class="feat-title">Full Trip Protection</div>
+          <div class="feat-desc">Comprehensive travel insurance, 24/7 support and flexible rebooking. We've got you covered before, during and after your journey.</div>
+        </div>
+      </div>
+      <div class="why-feat reveal">
+        <div class="feat-icon">✨</div>
+        <div>
+          <div class="feat-title">Bespoke Itineraries</div>
+          <div class="feat-desc">No two trips are the same. Our travel designers spend hours personalising your experience — from pace to accommodation to hidden gems.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section testi-section" id="testimonials">
+  <div style="text-align:center">
+    <div class="section-eyebrow reveal" style="justify-content:center;display:flex">Traveller Stories</div>
+    <h2 class="section-title reveal">Memories <em>Made</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Our Bali trip was everything we hoped for and more. WAYFARE handled every single detail — we just showed up and experienced pure magic for 10 days.</p>
+      <div class="testi-dest">📍 Bali, Indonesia</div>
+      <div class="testi-author">
+        <img class="testi-av" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="">
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-handle">@priya.wanders · Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I've used five travel agencies over the years. WAYFARE is in a different league. The personalisation, the attention to detail — nothing comes close.</p>
+      <div class="testi-dest">📍 Santorini, Greece</div>
+      <div class="testi-author">
+        <img class="testi-av" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="">
+        <div>
+          <div class="testi-name">David Chen</div>
+          <div class="testi-handle">@david.explores · Singapore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The Northern Lights expedition was the most breathtaking experience of my life. Our guide knew exactly where to go and when. A once-in-a-lifetime trip.</p>
+      <div class="testi-dest">📍 Tromsø, Norway</div>
+      <div class="testi-author">
+        <img class="testi-av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="">
+        <div>
+          <div class="testi-name">Emma Wilson</div>
+          <div class="testi-handle">@emmawilson.life · London</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nl-section">
+  <div style="position:relative;z-index:1">
+    <div class="nl-label">Stay Inspired</div>
+    <h2 class="nl-title">The World Is<br><em>Waiting for You</em></h2>
+    <p class="nl-desc">Get curated destination guides, exclusive early-bird deals and travel inspiration delivered to your inbox monthly.</p>
+  </div>
+  <div class="nl-form-wrap">
+    <div class="nl-perks">
+      <div class="nl-perk"><span class="perk-check">✓</span>Exclusive member-only deals up to 30% off</div>
+      <div class="nl-perk"><span class="perk-check">✓</span>Monthly destination spotlights & travel guides</div>
+      <div class="nl-perk"><span class="perk-check">✓</span>Priority access to new itineraries</div>
+    </div>
+    <div class="nl-input-wrap">
+      <input type="email" placeholder="your@email.com" id="nlEmail">
+      <button class="nl-submit" onclick="handleNL()">Join Free →</button>
+    </div>
+    <p style="font-size:12px;color:rgba(247,244,239,.3);margin-top:12px">No spam. Unsubscribe anytime. 50,000+ subscribers.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">WAY<span>FARE</span></span>
+      <p class="footer-about">Crafting deeply personal travel experiences for over 14 years. From hidden gems to iconic landmarks, we make every journey unforgettable.</p>
+      <div class="footer-socials">
+        <a class="soc" href="#">𝕏</a>
+        <a class="soc" href="#">📷</a>
+        <a class="soc" href="#">in</a>
+        <a class="soc" href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#">Europe</a></li>
+        <li><a href="#">Asia Pacific</a></li>
+        <li><a href="#">Africa</a></li>
+        <li><a href="#">Americas</a></li>
+        <li><a href="#">Middle East</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Guides</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Booking Policy</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 WAYFARE Travel. All rights reserved.</div>
+    <div class="footer-badges">
+      <span class="badge-item">IATA Certified</span>
+      <span class="badge-item">ATOL Protected</span>
+      <span class="badge-item">Tripadvisor #1</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',window.scrollY>60);
+});
+
+
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*60);
+      revealObserver.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+reveals.forEach(el=>revealObserver.observe(el));
+
+let toastTimer;
+function showToast(icon,msg){
+  clearTimeout(toastTimer);
+  const t=document.getElementById('toast');
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function openModal(title,tag,desc,dur,price,rating,img){
+  document.getElementById('modalImg').src=img;
+  document.getElementById('modalTag').textContent=tag;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalDesc').textContent=desc;
+  document.getElementById('modalDur').textContent=dur;
+  document.getElementById('modalPrice').textContent=price;
+  document.getElementById('modalRating').textContent=rating;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function bookNow(){
+  const title=document.getElementById('modalTitle').textContent;
+  closeModal();
+  showToast('🎉',`${title} booking request sent!`);
+}
+
+function handleNL(){
+  const v=document.getElementById('nlEmail').value.trim();
+  if(!v||!v.includes('@')){showToast('⚠️','Please enter a valid email');return;}
+  document.getElementById('nlEmail').value='';
+  showToast('✉️','Welcome to the WAYFARE community!');
+}
+
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const text=el.textContent;
+    const num=parseFloat(text.replace(/[^0-9.]/g,''));
+    if(isNaN(num))return;
+    const suffix=text.replace(/[0-9.]/g,'');
+    let start=0,duration=1600;
+    const step=()=>{
+      start+=duration/60;
+      const progress=Math.min(start/duration,1);
+      const eased=1-Math.pow(1-progress,3);
+      el.textContent=(num*eased%1===0?Math.round(num*eased):(num*eased).toFixed(1))+suffix;
+      if(progress<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+const statsBar=document.querySelector('.stats-bar');
+const statsObserver=new IntersectionObserver(([e])=>{if(e.isIntersecting){animateCounters();statsObserver.disconnect();}},{threshold:.3});
+statsObserver.observe(statsBar);
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WAYFARE — Curated Travel Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#f5f1eb;color:#1c1814;font-family:'Outfit',sans-serif;overflow-x:hidden}
+
+:root{
+  --cream:#f5f1eb;
+  --sand:#ede6d9;
+  --warm:#d6ccba;
+  --stone:#9c8e7a;
+  --earth:#2e2218;
+  --teal:#1d6b62;
+  --teal2:#24857a;
+  --teal-pale:#e5f2f0;
+  --white:#ffffff;
+  --text:#1c1814;
+  --muted:#7a6e60;
+  --border:#ddd5c4;
+  --sh:0 4px 24px rgba(44,34,24,.07);
+  --sh2:0 16px 56px rgba(44,34,24,.13);
+  --sh3:0 32px 80px rgba(44,34,24,.18);
+  --r:18px;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--warm);border-radius:10px}
+
+/* ─── CURSOR ─── */
+body{cursor:none}
+#cur{position:fixed;width:10px;height:10px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+#cur-ring{position:fixed;width:40px;height:40px;border:1.5px solid rgba(29,107,98,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s}
+#cur.big{width:48px;height:48px;background:rgba(29,107,98,.12)}
+#cur-ring.big{opacity:0}
+
+/* ─── PAGE LOADER ─── */
+#loader{
+  position:fixed;inset:0;background:var(--earth);
+  z-index:9000;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.gone{opacity:0;visibility:hidden}
+.loader-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:700;letter-spacing:6px;
+  color:#f5f1eb;
+}
+.loader-logo span{color:var(--teal2)}
+.loader-bar-wrap{width:160px;height:2px;background:rgba(245,241,235,.15);border-radius:2px;overflow:hidden}
+.loader-bar{height:100%;background:var(--teal2);border-radius:2px;width:0;transition:width 1.6s ease}
+.loader-text{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,241,235,.4)}
+
+/* ─── HEADER ─── */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:200;
+  padding:0 5%;
+}
+header.scrolled{
+  background:rgba(245,241,235,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(214,204,186,.5);
+  box-shadow:0 1px 20px rgba(44,34,24,.06);
+}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:20px}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;letter-spacing:4px;
+  color:var(--earth);text-decoration:none;flex-shrink:0;
+}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  text-decoration:none;font-size:12.5px;font-weight:500;
+  color:var(--muted);letter-spacing:.8px;transition:.25s;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--teal);transition:.3s}
+.nav-links a:hover{color:var(--teal)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-ghost-sm{
+  background:transparent;border:1.5px solid var(--border);
+  padding:9px 18px;border-radius:8px;font-size:12.5px;
+  font-weight:500;color:var(--muted);cursor:none;
+  transition:.25s;font-family:'Outfit',sans-serif;
+}
+.btn-ghost-sm:hover{border-color:var(--teal);color:var(--teal)}
+.btn-solid-sm{
+  background:var(--earth);color:var(--cream);
+  padding:10px 20px;border-radius:8px;font-size:12.5px;
+  font-weight:600;border:none;cursor:none;
+  transition:.25s;font-family:'Outfit',sans-serif;letter-spacing:.3px;
+}
+.btn-solid-sm:hover{background:var(--teal);transform:translateY(-1px);box-shadow:0 6px 20px rgba(29,107,98,.25)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;
+  transition:opacity 1.2s ease;
+}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(.85)}
+
+.hero-grad{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    to right, rgba(28,24,20,.82) 0%, rgba(28,24,20,.5) 45%, transparent 75%
+  ),
+  linear-gradient(to top, rgba(28,24,20,.7) 0%, transparent 50%);
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 7% 9vh;
+  max-width:780px;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3.5px;
+  text-transform:uppercase;color:rgba(245,241,235,.65);
+  margin-bottom:28px;
+}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:rgba(245,241,235,.4)}
+.hero-eyebrow-dot{
+  width:6px;height:6px;background:var(--teal2);border-radius:50%;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(56px,8.5vw,108px);
+  font-weight:300;line-height:.94;letter-spacing:-2px;
+  color:#f5f1eb;margin-bottom:30px;
+}
+.hero h1 em{font-style:italic;font-weight:700;color:var(--teal2);display:block}
+
+.hero-desc{
+  font-size:17px;color:rgba(245,241,235,.62);
+  max-width:500px;line-height:1.85;font-weight:300;
+  margin-bottom:48px;
+}
+
+.hero-cta-row{display:flex;gap:14px;align-items:center;margin-bottom:56px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--teal);color:#fff;
+  padding:16px 32px;border-radius:10px;
+  font-size:14px;font-weight:600;letter-spacing:.4px;
+  border:none;cursor:none;transition:.3s;
+  font-family:'Outfit',sans-serif;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.btn-primary:hover{background:var(--teal2);transform:translateY(-3px);box-shadow:0 16px 36px rgba(29,107,98,.35)}
+.btn-outline-light{
+  background:rgba(245,241,235,.1);backdrop-filter:blur(8px);
+  color:rgba(245,241,235,.85);
+  padding:15px 28px;border-radius:10px;
+  font-size:14px;font-weight:500;letter-spacing:.3px;
+  border:1px solid rgba(245,241,235,.2);cursor:none;
+  transition:.3s;font-family:'Outfit',sans-serif;
+}
+.btn-outline-light:hover{background:rgba(245,241,235,.18);color:#fff;border-color:rgba(245,241,235,.4)}
+
+/* HERO SEARCH */
+.hero-search-bar{
+  background:rgba(245,241,235,.96);backdrop-filter:blur(16px);
+  border-radius:14px;padding:7px;
+  display:inline-flex;gap:0;align-items:stretch;
+  box-shadow:var(--sh3);
+  border:1px solid rgba(255,255,255,.6);
+  max-width:700px;width:100%;
+}
+.sf{flex:1;padding:10px 16px;display:flex;flex-direction:column;min-width:0}
+.sf label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--stone);margin-bottom:4px}
+.sf input,.sf select{
+  background:transparent;border:none;outline:none;
+  font-size:14px;font-weight:500;color:var(--earth);
+  font-family:'Outfit',sans-serif;cursor:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sf input::placeholder{color:var(--warm)}
+.sf-div{width:1px;background:var(--border);margin:8px 0;flex-shrink:0}
+.hero-search-btn{
+  background:var(--teal);color:#fff;padding:14px 22px;
+  border-radius:10px;border:none;cursor:none;
+  font-size:22px;display:flex;align-items:center;justify-content:center;
+  transition:.3s;flex-shrink:0;
+}
+.hero-search-btn:hover{background:var(--earth);transform:scale(1.05)}
+
+/* SLIDE INDICATORS */
+.slide-indicators{
+  position:absolute;bottom:7vh;right:6%;z-index:3;
+  display:flex;flex-direction:column;gap:10px;align-items:center;
+}
+.slide-ind{
+  width:3px;height:28px;border-radius:2px;
+  background:rgba(245,241,235,.2);cursor:none;
+  transition:.4s;overflow:hidden;position:relative;
+}
+.slide-ind.active{background:rgba(245,241,235,.5)}
+.slide-ind-fill{
+  position:absolute;top:0;left:0;right:0;
+  height:0%;background:var(--teal2);border-radius:2px;
+  transition:height .3s linear;
+}
+.slide-ind.active .slide-ind-fill{height:100%;transition:height 5s linear}
+
+/* SOCIAL FLOAT */
+.hero-socials{
+  position:absolute;left:2.5%;top:50%;transform:translateY(-50%);
+  z-index:3;display:flex;flex-direction:column;gap:18px;align-items:center;
+}
+.hs-link{
+  writing-mode:vertical-rl;font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,241,235,.3);text-decoration:none;transition:.25s;
+}
+.hs-link:hover{color:rgba(245,241,235,.7)}
+.hs-div{width:1px;height:40px;background:rgba(245,241,235,.15)}
+
+/* SCROLL HINT */
+.scroll-hint{
+  position:absolute;bottom:7vh;left:7%;z-index:3;
+  display:flex;align-items:center;gap:12px;
+}
+.scroll-wheel{
+  width:26px;height:42px;border:1.5px solid rgba(245,241,235,.35);
+  border-radius:13px;display:flex;justify-content:center;padding-top:7px;
+}
+.scroll-dot{
+  width:4px;height:8px;background:rgba(245,241,235,.6);
+  border-radius:2px;animation:scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(10px);opacity:.2}}
+.scroll-hint-txt{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,241,235,.4)}
+
+/* ─── MARQUEE ─── */
+.marquee-strip{
+  background:var(--earth);overflow:hidden;
+  padding:15px 0;white-space:nowrap;
+}
+.marquee-inner{display:inline-flex;animation:mScroll 22s linear infinite}
+@keyframes mScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{
+  font-size:12px;font-weight:600;letter-spacing:3.5px;
+  text-transform:uppercase;color:rgba(245,241,235,.5);
+  padding:0 30px;display:inline-flex;align-items:center;gap:12px;
+}
+.marquee-item span{color:var(--teal2);font-size:14px}
+
+/* ─── STATS ─── */
+.stats-section{
+  background:var(--cream);
+  padding:70px 7%;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-bottom:1px solid var(--border);
+}
+.stat-box{
+  text-align:center;padding:30px 20px;
+  border-right:1px solid var(--border);
+  transition:.3s;
+}
+.stat-box:last-child{border-right:none}
+.stat-box:hover{background:var(--sand)}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:600;color:var(--teal);
+  line-height:1;margin-bottom:8px;
+}
+.stat-l{font-size:12px;color:var(--stone);letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+
+/* ─── SECTION BASE ─── */
+.sec{padding:110px 7%}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--teal);margin-bottom:16px;
+}
+.sec-eyebrow::before{content:'';width:24px;height:1.5px;background:var(--teal)}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,5.5vw,68px);
+  font-weight:300;line-height:1.02;letter-spacing:-.5px;
+  color:var(--earth);margin-bottom:14px;
+}
+.sec-title em{font-style:italic;font-weight:700;color:var(--teal)}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.85;max-width:500px;font-weight:300}
+.sec-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px;flex-wrap:wrap;gap:28px}
+.view-all-link{
+  font-size:13px;font-weight:600;color:var(--teal);
+  text-decoration:none;letter-spacing:.3px;
+  display:flex;align-items:center;gap:6px;transition:.3s;
+  border-bottom:1px solid transparent;padding-bottom:2px;
+}
+.view-all-link:hover{gap:12px;border-color:var(--teal)}
+
+/* ─── DESTINATIONS ─── */
+.dest-grid{
+  display:grid;
+  grid-template-columns:1.55fr 1fr 1fr;
+  grid-template-rows:340px 260px;
+  gap:14px;
+}
+.dest-card{
+  border-radius:var(--r);overflow:hidden;
+  position:relative;cursor:none;
+}
+.dest-card:first-child{grid-row:span 2}
+.dest-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.25,.46,.45,.94);
+  filter:brightness(.78) saturate(.85);
+}
+.dest-card:hover img{transform:scale(1.08)}
+.dest-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,24,20,.8) 0%,rgba(28,24,20,.1) 55%,transparent 75%);
+  transition:.35s;
+}
+.dest-card:hover .dest-overlay{background:linear-gradient(to top,rgba(28,24,20,.88) 0%,rgba(28,24,20,.15) 50%,transparent 70%)}
+
+.dest-badge{
+  position:absolute;top:14px;left:14px;
+  padding:5px 13px;border-radius:999px;
+  font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(10px);
+  color:#fff;border:1px solid rgba(255,255,255,.25);
+}
+.dest-fav{
+  position:absolute;top:14px;right:14px;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;cursor:none;transition:.25s;
+  opacity:0;transform:translateY(-4px);
+}
+.dest-card:hover .dest-fav{opacity:1;transform:translateY(0)}
+.dest-fav:hover{background:rgba(255,255,255,.25)}
+.dest-fav.liked{opacity:1;transform:translateY(0);background:rgba(239,68,68,.7);border-color:transparent}
+
+.dest-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:22px;
+}
+.dest-region{
+  font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(245,241,235,.55);margin-bottom:6px;
+}
+.dest-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:#f5f1eb;
+  line-height:1;margin-bottom:12px;
+}
+.dest-card:first-child .dest-name{font-size:44px}
+.dest-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dest-price{font-size:14px;font-weight:600;color:#f5f1eb}
+.dest-price small{font-size:11px;color:rgba(245,241,235,.55);font-weight:400}
+.dest-rating{
+  font-size:12px;color:rgba(245,241,235,.65);
+  display:flex;align-items:center;gap:4px;
+}
+.dest-dur{
+  font-size:11px;color:rgba(245,241,235,.5);
+  background:rgba(255,255,255,.1);padding:3px 9px;border-radius:999px;
+}
+.dest-arrow-btn{
+  position:absolute;bottom:20px;right:20px;
+  width:38px;height:38px;border-radius:50%;
+  background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;cursor:none;transition:.3s;
+  opacity:0;transform:scale(.7);
+}
+.dest-card:hover .dest-arrow-btn{opacity:1;transform:scale(1)}
+.dest-arrow-btn:hover{background:var(--teal2);transform:scale(1.1) !important}
+
+/* ─── EXPERIENCES TABS ─── */
+.exp-section{background:var(--sand)}
+.exp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.exp-tab{
+  padding:9px 22px;border-radius:999px;
+  font-size:13px;font-weight:500;
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--muted);cursor:none;transition:.25s;
+  font-family:'Outfit',sans-serif;
+}
+.exp-tab.active,.exp-tab:hover{background:var(--earth);color:var(--cream);border-color:var(--earth)}
+
+.exp-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.exp-card{
+  background:var(--white);border-radius:var(--r);
+  overflow:hidden;border:1px solid var(--border);
+  transition:all .4s cubic-bezier(.25,.46,.45,.94);
+  cursor:none;
+}
+.exp-card:hover{transform:translateY(-8px);box-shadow:var(--sh3);border-color:transparent}
+
+.exp-img{height:230px;overflow:hidden;position:relative}
+.exp-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.88)}
+.exp-card:hover .exp-img img{transform:scale(1.06)}
+.exp-cat-chip{
+  position:absolute;bottom:14px;left:14px;
+  padding:5px 13px;border-radius:999px;
+  background:var(--white);font-size:11px;
+  font-weight:600;color:var(--teal);letter-spacing:.5px;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+.exp-wishlist{
+  position:absolute;top:12px;right:12px;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  border:none;display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:none;transition:.2s;
+  opacity:0;
+}
+.exp-card:hover .exp-wishlist{opacity:1}
+.exp-wishlist:hover{background:#fff;transform:scale(1.1)}
+.exp-wishlist.liked{opacity:1;background:#fee2e2}
+
+.exp-body{padding:20px 22px 22px}
+.exp-loc{font-size:11.5px;color:var(--stone);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.exp-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;font-weight:600;color:var(--earth);
+  margin-bottom:8px;line-height:1.2;
+}
+.exp-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:18px;font-weight:300}
+.exp-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.exp-pill{
+  padding:4px 10px;border-radius:999px;
+  font-size:11px;background:var(--teal-pale);color:var(--teal);font-weight:500;
+}
+.exp-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:16px;border-top:1px solid var(--border);
+}
+.exp-price-wrap{}
+.exp-price{font-size:22px;font-weight:700;color:var(--earth);line-height:1}
+.exp-price small{font-size:11px;color:var(--muted);font-weight:400;display:block}
+.exp-book-btn{
+  background:var(--earth);color:var(--cream);
+  padding:10px 20px;border-radius:9px;font-size:12.5px;
+  font-weight:600;border:none;cursor:none;
+  transition:.25s;font-family:'Outfit',sans-serif;
+}
+.exp-book-btn:hover{background:var(--teal);transform:translateY(-2px)}
+
+/* ─── PARALLAX BANNER ─── */
+.parallax-banner{
+  position:relative;height:520px;overflow:hidden;
+  display:flex;align-items:center;
+}
+.parallax-bg{
+  position:absolute;inset:-60px 0;
+  background-image:url('https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?q=80&w=2000&auto=format&fit=crop');
+  background-size:cover;background-position:center;
+  filter:brightness(.45) saturate(.7);
+  will-change:transform;
+}
+.parallax-content{
+  position:relative;z-index:1;padding:0 7%;
+  max-width:680px;
+}
+.parallax-tag{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,241,235,.5);font-weight:600;margin-bottom:16px;
+}
+.parallax-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,6vw,72px);
+  font-weight:300;color:#f5f1eb;line-height:1;
+  margin-bottom:18px;letter-spacing:-1px;
+}
+.parallax-title em{font-style:italic;font-weight:700;color:var(--teal2)}
+.parallax-desc{font-size:16px;color:rgba(245,241,235,.6);line-height:1.8;margin-bottom:32px;font-weight:300;max-width:480px}
+.parallax-acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ─── HOW IT WORKS ─── */
+.how-section{background:var(--cream)}
+.how-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:60px;
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+}
+.how-step{
+  padding:40px 32px;
+  border-right:1px solid var(--border);
+  position:relative;transition:.3s;
+}
+.how-step:last-child{border-right:none}
+.how-step:hover{background:var(--sand)}
+.how-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;font-weight:700;
+  color:rgba(29,107,98,.1);line-height:1;
+  position:absolute;top:20px;right:20px;
+}
+.how-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--teal-pale);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:20px;
+}
+.how-title{font-size:17px;font-weight:600;color:var(--earth);margin-bottom:10px}
+.how-desc{font-size:13px;color:var(--muted);line-height:1.75;font-weight:300}
+
+/* ─── MAP / REGIONS ─── */
+.regions-section{background:var(--sand)}
+.regions-scroll{
+  display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;
+  scrollbar-width:none;margin-top:54px;
+}
+.regions-scroll::-webkit-scrollbar{display:none}
+.region-card{
+  flex-shrink:0;width:260px;border-radius:var(--r);
+  overflow:hidden;position:relative;cursor:none;
+  height:360px;transition:.35s;
+}
+.region-card:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.region-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.85);transition:transform .6s}
+.region-card:hover img{transform:scale(1.07)}
+.region-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,24,20,.85) 0%,transparent 55%);
+}
+.region-info{position:absolute;bottom:0;left:0;right:0;padding:22px}
+.region-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:#f5f1eb;margin-bottom:6px;
+}
+.region-count{font-size:12px;color:rgba(245,241,235,.55);margin-bottom:14px}
+.region-tag-row{display:flex;gap:6px;flex-wrap:wrap}
+.region-tag{
+  padding:4px 10px;border-radius:999px;
+  font-size:10px;font-weight:600;letter-spacing:.5px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(6px);
+  color:rgba(245,241,235,.8);border:1px solid rgba(255,255,255,.15);
+}
+
+/* ─── TESTIMONIALS ─── */
+.testi-section{background:var(--cream)}
+.testi-featured{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;margin-top:54px;
+}
+.testi-main{
+  background:var(--earth);border-radius:var(--r);
+  padding:48px;position:relative;overflow:hidden;
+}
+.testi-main::before{
+  content:'"';
+  font-family:'Cormorant Garamond',serif;
+  font-size:260px;line-height:.7;font-weight:700;
+  color:rgba(245,241,235,.04);
+  position:absolute;top:20px;left:20px;
+}
+.testi-main-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:300;font-style:italic;
+  color:rgba(245,241,235,.85);line-height:1.6;
+  margin-bottom:32px;position:relative;z-index:1;
+}
+.testi-main-dest{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal2);font-weight:600;margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.testi-main-dest::before{content:'';width:20px;height:1px;background:var(--teal2)}
+.testi-main-author{display:flex;align-items:center;gap:14px}
+.testi-main-av{
+  width:50px;height:50px;border-radius:50%;
+  object-fit:cover;border:2px solid rgba(245,241,235,.15);
+}
+.testi-main-name{font-size:15px;font-weight:600;color:var(--cream);margin-bottom:2px}
+.testi-main-role{font-size:12px;color:rgba(245,241,235,.4)}
+
+.testi-side{display:flex;flex-direction:column;gap:16px}
+.testi-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px;
+  transition:.3s;cursor:default;flex:1;
+}
+.testi-card:hover{box-shadow:var(--sh2);transform:translateY(-3px);border-color:transparent}
+.testi-stars{color:#f59e0b;font-size:14px;margin-bottom:12px}
+.testi-text{font-size:14px;color:var(--muted);line-height:1.8;font-style:italic;font-weight:300;margin-bottom:18px}
+.testi-dest-chip{
+  font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--teal);font-weight:600;margin-bottom:16px;
+}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border)}
+.testi-name{font-size:13.5px;font-weight:600;color:var(--earth)}
+.testi-handle{font-size:11.5px;color:var(--stone)}
+
+/* ─── NEWSLETTER ─── */
+.nl-section{
+  background:var(--earth);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.nl-left{
+  padding:90px 7%;
+  position:relative;z-index:1;
+}
+.nl-left::after{
+  content:'';position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(29,107,98,.15);
+  bottom:-100px;left:-80px;
+}
+.nl-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(245,241,235,.4);
+  margin-bottom:20px;
+}
+.nl-eyebrow::before{content:'';width:22px;height:1px;background:rgba(245,241,235,.25)}
+.nl-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,5vw,62px);
+  font-weight:300;color:var(--cream);
+  line-height:1.02;margin-bottom:16px;letter-spacing:-.5px;
+}
+.nl-title em{font-style:italic;font-weight:700;color:var(--teal2)}
+.nl-desc{font-size:15px;color:rgba(245,241,235,.45);line-height:1.85;font-weight:300}
+
+.nl-right{
+  background:rgba(0,0,0,.2);
+  padding:90px 7%;
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.nl-perks{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.nl-perk{display:flex;align-items:flex-start;gap:14px}
+.nl-perk-icon{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  background:rgba(29,107,98,.35);color:var(--teal2);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  margin-top:1px;
+}
+.nl-perk-text{font-size:14px;color:rgba(245,241,235,.6);line-height:1.6;font-weight:300}
+.nl-perk-text strong{color:rgba(245,241,235,.85);font-weight:500}
+
+.nl-form{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:6px;display:flex;gap:8px;margin-bottom:12px;
+}
+.nl-form input{
+  flex:1;background:transparent;border:none;outline:none;
+  padding:12px 14px;font-size:14px;
+  color:var(--cream);font-family:'Outfit',sans-serif;
+}
+.nl-form input::placeholder{color:rgba(245,241,235,.28)}
+.nl-form button{
+  background:var(--teal);color:#fff;
+  padding:12px 22px;border-radius:9px;
+  font-size:13px;font-weight:600;border:none;cursor:none;
+  transition:.25s;white-space:nowrap;font-family:'Outfit',sans-serif;
+}
+.nl-form button:hover{background:var(--teal2)}
+.nl-note{font-size:11.5px;color:rgba(245,241,235,.28)}
+
+/* ─── FOOTER ─── */
+footer{background:#0e0b08;padding:80px 7% 28px;border-top:1px solid rgba(255,255,255,.04)}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+  gap:44px;margin-bottom:60px;
+}
+.f-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;letter-spacing:4px;
+  color:var(--cream);margin-bottom:16px;display:block;
+}
+.f-logo span{color:var(--teal2)}
+.f-about{font-size:13px;color:rgba(245,241,235,.35);line-height:1.85;margin-bottom:26px;font-weight:300}
+.f-socials{display:flex;gap:9px}
+.f-soc{
+  width:36px;height:36px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(245,241,235,.35);font-size:13px;
+  cursor:none;transition:.25s;text-decoration:none;
+}
+.f-soc:hover{border-color:var(--teal2);color:var(--teal2)}
+.f-col h5{
+  font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(245,241,235,.28);font-weight:600;margin-bottom:20px;
+}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:11px}
+.f-col a{font-size:13px;color:rgba(245,241,235,.38);text-decoration:none;transition:.2s;font-weight:300}
+.f-col a:hover{color:rgba(245,241,235,.75)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.05);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+}
+.f-copy{font-size:12px;color:rgba(245,241,235,.25)}
+.f-trust{display:flex;gap:8px}
+.f-trust-badge{
+  padding:5px 12px;border-radius:5px;
+  border:1px solid rgba(255,255,255,.06);
+  font-size:10.5px;color:rgba(245,241,235,.25);
+}
+
+/* ─── MODAL ─── */
+.moverlay{
+  position:fixed;inset:0;background:rgba(28,24,20,.75);
+  z-index:800;opacity:0;pointer-events:none;
+  transition:.3s;backdrop-filter:blur(8px);
+}
+.moverlay.open{opacity:1;pointer-events:all}
+.modal{
+  position:fixed;top:50%;left:50%;z-index:801;
+  transform:translate(-50%,-50%) scale(.94);
+  background:var(--white);border-radius:22px;
+  width:min(620px,94vw);max-height:90vh;overflow-y:auto;
+  transition:all .35s cubic-bezier(.25,.1,.25,1);
+  opacity:0;pointer-events:none;
+}
+.modal.open{opacity:1;pointer-events:all;transform:translate(-50%,-50%) scale(1)}
+.modal-img{height:260px;overflow:hidden;position:relative;flex-shrink:0}
+.modal-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.88)}
+.modal-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(28,24,20,.55),transparent 50%)}
+.modal-close{
+  position:absolute;top:14px;right:14px;z-index:1;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  border:none;color:#fff;font-size:16px;cursor:none;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.3)}
+.modal-body{padding:28px 32px 36px}
+.modal-region{
+  font-size:10.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.modal-region::before{content:'';width:18px;height:1.5px;background:var(--teal)}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:600;color:var(--earth);margin-bottom:12px;
+}
+.modal-desc{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:24px;font-weight:300}
+.modal-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;
+}
+.modal-stat{
+  background:var(--cream);border-radius:10px;
+  padding:14px;text-align:center;
+}
+.modal-stat-l{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--stone);margin-bottom:5px}
+.modal-stat-v{font-size:17px;font-weight:700;color:var(--earth)}
+.modal-highlights{margin-bottom:24px}
+.modal-highlights h4{font-size:13px;font-weight:600;color:var(--earth);margin-bottom:12px;letter-spacing:.5px}
+.modal-hl-list{display:flex;flex-direction:column;gap:8px}
+.modal-hl{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);font-weight:300}
+.modal-hl-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:5px}
+.modal-actions{display:flex;gap:10px}
+.modal-book{
+  flex:1;background:var(--teal);color:#fff;
+  padding:15px;border-radius:10px;font-size:14px;
+  font-weight:600;border:none;cursor:none;
+  font-family:'Outfit',sans-serif;transition:.25s;
+}
+.modal-book:hover{background:var(--earth);transform:translateY(-2px)}
+.modal-save{
+  background:var(--cream);color:var(--earth);
+  padding:15px 20px;border-radius:10px;font-size:14px;
+  font-weight:500;border:1px solid var(--border);cursor:none;
+  font-family:'Outfit',sans-serif;transition:.25s;
+}
+.modal-save:hover{background:var(--sand)}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:900;
+  background:var(--earth);color:var(--cream);
+  padding:14px 20px;border-radius:12px;
+  font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateY(12px);
+  transition:all .3s ease;pointer-events:none;
+  box-shadow:0 8px 30px rgba(28,24,20,.3);
+  max-width:320px;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ─── REVEAL ─── */
+.r{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.r.v{opacity:1;transform:none}
+.r.d1{transition-delay:.1s}
+.r.d2{transition-delay:.2s}
+.r.d3{transition-delay:.3s}
+.r.d4{transition-delay:.4s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .footer-top{grid-template-columns:1fr 1fr 1fr}
+  .nl-section{grid-template-columns:1fr}
+  .nl-right{padding:50px 7%}
+}
+@media(max-width:960px){
+  .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .dest-card:first-child{grid-row:auto;grid-column:span 2}
+  .dest-card:first-child .dest-name{font-size:32px}
+  .how-grid{grid-template-columns:1fr 1fr;border-radius:var(--r)}
+  .how-step:nth-child(2){border-right:none}
+  .how-step:nth-child(1),.how-step:nth-child(2){border-bottom:1px solid var(--border)}
+  .testi-featured{grid-template-columns:1fr}
+  .stats-section{grid-template-columns:repeat(2,1fr)}
+  .stat-box:nth-child(2){border-right:none}
+  .stat-box:nth-child(3){border-top:1px solid var(--border)}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-socials{display:none}
+  .dest-grid{grid-template-columns:1fr}
+  .dest-card:first-child{grid-column:auto}
+  .exp-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr}
+  .how-step{border-right:none !important;border-bottom:1px solid var(--border)}
+  .how-step:last-child{border-bottom:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .modal-stats{grid-template-columns:1fr 1fr}
+  .parallax-banner{height:auto;padding:80px 0}
+}
+@media(max-width:480px){
+  .hero h1{font-size:52px}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .hero-search-bar{flex-direction:column;padding:12px}
+  .sf-div{width:100%;height:1px;margin:0}
+  .sf{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">WAY<span>FARE</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-text">Curating your world</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="t-icon">✓</span>
+  <span id="t-msg"></span>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="moverlay" id="moverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-img">
+    <img id="m-img" src="" alt="">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="modal-region" id="m-region"></div>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-desc" id="m-desc"></div>
+    <div class="modal-stats">
+      <div class="modal-stat"><div class="modal-stat-l">Duration</div><div class="modal-stat-v" id="m-dur"></div></div>
+      <div class="modal-stat"><div class="modal-stat-l">From</div><div class="modal-stat-v" id="m-price"></div></div>
+      <div class="modal-stat"><div class="modal-stat-l">Rating</div><div class="modal-stat-v" id="m-rating"></div></div>
+      <div class="modal-stat"><div class="modal-stat-l">Group</div><div class="modal-stat-v" id="m-group"></div></div>
+    </div>
+    <div class="modal-highlights">
+      <h4>Trip Highlights</h4>
+      <div class="modal-hl-list" id="m-highlights"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-book" onclick="bookTrip()">Book This Trip →</button>
+      <button class="modal-save" onclick="saveTrip()">♡ Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <nav>
+    <a href="#" class="logo">WAY<span>FARE</span></a>
+    <ul class="nav-links">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#regions">Regions</a></li>
+      <li><a href="#why">How It Works</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-ghost-sm">Log in</button>
+      <button class="btn-solid-sm">Plan a Trip ↗</button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2000&auto=format&fit=crop" alt="Alps"></div>
+    <div class="hero-slide"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=2000&auto=format&fit=crop" alt="Bali"></div>
+    <div class="hero-slide"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=2000&auto=format&fit=crop" alt="Santorini"></div>
+    <div class="hero-slide"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2000&auto=format&fit=crop" alt="Kyoto"></div>
+  </div>
+  <div class="hero-grad"></div>
+
+  <div class="hero-socials">
+    <a class="hs-link" href="#">Instagram</a>
+    <div class="hs-div"></div>
+    <a class="hs-link" href="#">Pinterest</a>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Award-Winning Travel Experts · Since 2010
+    </div>
+    <h1>
+      The World,
+      <em>Beautifully</em>
+      Explored.
+    </h1>
+    <p class="hero-desc">We don't sell tours. We craft personal journeys — bespoke itineraries shaped around your rhythm, your curiosity, and your idea of perfect.</p>
+    <div class="hero-cta-row">
+      <button class="btn-primary" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+        Explore Destinations
+        <span style="font-size:18px">→</span>
+      </button>
+      <button class="btn-outline-light" onclick="document.getElementById('experiences').scrollIntoView({behavior:'smooth'})">Watch Lookbook</button>
+    </div>
+    <div class="hero-search-bar">
+      <div class="sf">
+        <label>Where to?</label>
+        <input type="text" placeholder="Destination, region...">
+      </div>
+      <div class="sf-div"></div>
+      <div class="sf">
+        <label>Travel Dates</label>
+        <input type="text" placeholder="Add dates">
+      </div>
+      <div class="sf-div"></div>
+      <div class="sf">
+        <label>Travellers</label>
+        <select>
+          <option>1 person</option>
+          <option>2 people</option>
+          <option>3–4 people</option>
+          <option>Group 5+</option>
+        </select>
+      </div>
+      <div class="sf-div"></div>
+      <div class="sf">
+        <label>Style</label>
+        <select>
+          <option>Any style</option>
+          <option>Adventure</option>
+          <option>Luxury</option>
+          <option>Cultural</option>
+          <option>Relaxation</option>
+        </select>
+      </div>
+      <button class="hero-search-btn" onclick="toast('🔍','Searching the world...')">⌕</button>
+    </div>
+  </div>
+
+  <div class="slide-indicators" id="slideInds">
+    <div class="slide-ind active" onclick="goSlide(0)"><div class="slide-ind-fill"></div></div>
+    <div class="slide-ind" onclick="goSlide(1)"><div class="slide-ind-fill"></div></div>
+    <div class="slide-ind" onclick="goSlide(2)"><div class="slide-ind-fill"></div></div>
+    <div class="slide-ind" onclick="goSlide(3)"><div class="slide-ind-fill"></div></div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-wheel"><div class="scroll-dot"></div></div>
+    <span class="scroll-hint-txt">Scroll to explore</span>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Premium Experiences <span>✦</span></span>
+    <span class="marquee-item">120+ Destinations <span>✦</span></span>
+    <span class="marquee-item">Bespoke Itineraries <span>✦</span></span>
+    <span class="marquee-item">Local Expert Guides <span>✦</span></span>
+    <span class="marquee-item">24/7 Support <span>✦</span></span>
+    <span class="marquee-item">ATOL Protected <span>✦</span></span>
+    <span class="marquee-item">14 Years Experience <span>✦</span></span>
+    <span class="marquee-item">50,000+ Happy Travellers <span>✦</span></span>
+    <span class="marquee-item">Premium Experiences <span>✦</span></span>
+    <span class="marquee-item">120+ Destinations <span>✦</span></span>
+    <span class="marquee-item">Bespoke Itineraries <span>✦</span></span>
+    <span class="marquee-item">Local Expert Guides <span>✦</span></span>
+    <span class="marquee-item">24/7 Support <span>✦</span></span>
+    <span class="marquee-item">ATOL Protected <span>✦</span></span>
+    <span class="marquee-item">14 Years Experience <span>✦</span></span>
+    <span class="marquee-item">50,000+ Happy Travellers <span>✦</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-box r"><div class="stat-n" data-target="120">0</div><div class="stat-l">Destinations</div></div>
+  <div class="stat-box r d1"><div class="stat-n" data-target="50" data-suffix="K+">0</div><div class="stat-l">Happy Travellers</div></div>
+  <div class="stat-box r d2"><div class="stat-n" data-target="14" data-suffix="yr">0</div><div class="stat-l">Years Experience</div></div>
+  <div class="stat-box r d3"><div class="stat-n" data-target="4.9" data-suffix="★">0</div><div class="stat-l">Average Rating</div></div>
+</div>
+
+<!-- DESTINATIONS -->
+<section class="sec" id="destinations">
+  <div class="sec-header">
+    <div>
+      <div class="sec-eyebrow r">Top Destinations</div>
+      <h2 class="sec-title r d1">Where Will You Go <em>Next?</em></h2>
+      <p class="sec-sub r d2">Our most-loved destinations — chosen by thousands of travellers and curated by our team of global experts.</p>
+    </div>
+    <a href="#" class="view-all-link r">View all 120+ destinations →</a>
+  </div>
+
+  <div class="dest-grid">
+    <div class="dest-card r" onclick="openModal('Santorini','Greece · Europe','An iconic island of white-washed buildings, volcanic black sand beaches and the world\'s most photographed sunsets. Santorini is the jewel of the Aegean — a destination that exceeds every expectation and leaves an indelible mark on the soul.','7 Days','$1,899','5.0 ★','2–12','https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=1200&auto=format&fit=crop',['Private caldera sunset sailing tour','Wine tasting at ancient volcanic vineyards','Guided walk through Oia\'s hidden alleys','Helicopter panorama over the caldera','Exclusive clifftop dinner experience'])">
+      <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=1200&auto=format&fit=crop" alt="Santorini">
+      <div class="dest-overlay"></div>
+      <span class="dest-badge">Most Popular</span>
+      <button class="dest-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+      <div class="dest-info">
+        <div class="dest-region">Greece · Europe</div>
+        <div class="dest-name">Santorini</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,899 <small>/ person</small></div>
+          <div class="dest-rating">★ 5.0 (842)</div>
+          <div class="dest-dur">7 days</div>
+        </div>
+      </div>
+      <div class="dest-arrow-btn">↗</div>
+    </div>
+
+    <div class="dest-card r d1" onclick="openModal('Bali','Indonesia · Asia','Bali is an island of extraordinary spiritual beauty — from emerald rice terraces and ancient Hindu temples to world-class surf breaks and deeply restorative wellness retreats. An island that heals as much as it dazzles.','10 Days','$1,299','4.9 ★','2–8','https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop',['Sunrise trek to Mount Batur volcano','Private waterfall ceremony with local priest','Ubud cooking class with market tour','Seminyak beach club sunset session','Traditional Kecak fire dance performance'])">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop" alt="Bali">
+      <div class="dest-overlay"></div>
+      <span class="dest-badge">Trending</span>
+      <button class="dest-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+      <div class="dest-info">
+        <div class="dest-region">Indonesia · Asia</div>
+        <div class="dest-name">Bali</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,299 <small>/ person</small></div>
+          <div class="dest-rating">★ 4.9</div>
+        </div>
+      </div>
+      <div class="dest-arrow-btn">↗</div>
+    </div>
+
+    <div class="dest-card r d2" onclick="openModal('Machu Picchu','Peru · South America','The legendary lost city of the Incas, perched at 2,430m in the Andes cloud forest. Machu Picchu is an archaeological marvel that fills every visitor with profound awe — a testament to the genius of an ancient civilisation.','8 Days','$2,199','4.8 ★','2–10','https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=1200&auto=format&fit=crop',['Inca Trail trek with certified guide','Sunrise at the Sun Gate over Machu Picchu','Sacred Valley & Ollantaytambo ruins','Peruvian gastronomy tour in Cusco','Train journey through the Urubamba Valley'])">
+      <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=1200&auto=format&fit=crop" alt="Machu Picchu">
+      <div class="dest-overlay"></div>
+      <span class="dest-badge">Adventure</span>
+      <button class="dest-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+      <div class="dest-info">
+        <div class="dest-region">Peru · South America</div>
+        <div class="dest-name">Machu Picchu</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $2,199 <small>/ person</small></div>
+          <div class="dest-rating">★ 4.8</div>
+        </div>
+      </div>
+      <div class="dest-arrow-btn">↗</div>
+    </div>
+
+    <div class="dest-card r d1" onclick="openModal('Kyoto','Japan · Asia','Ancient Japan preserved in stunning detail. Thousands of torii gates, bamboo forests, zen gardens and tea houses draped in seasonal cherry blossoms. Kyoto is a living museum where every street whispers a thousand years of history.','9 Days','$1,799','4.9 ★','1–6','https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1200&auto=format&fit=crop',['Private tea ceremony with a tea master','Dawn walk through Fushimi Inari gates','Geisha district evening in Gion','Bullet train experience Tokyo–Kyoto','Nishiki Market food tasting tour'])">
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1200&auto=format&fit=crop" alt="Kyoto">
+      <div class="dest-overlay"></div>
+      <button class="dest-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+      <div class="dest-info">
+        <div class="dest-region">Japan · Asia</div>
+        <div class="dest-name">Kyoto</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,799 <small>/ person</small></div>
+          <div class="dest-rating">★ 4.9</div>
+        </div>
+      </div>
+      <div class="dest-arrow-btn">↗</div>
+    </div>
+
+    <div class="dest-card r d2" onclick="openModal('Amalfi Coast','Italy · Europe','A breathtaking stretch of Mediterranean coastline where pastel-coloured villages cling to dramatic cliffs above turquoise waters. The scent of lemons, fresh pasta and sea salt fills the air. Italy at its most intoxicating.','6 Days','$1,649','4.8 ★','2–8','https://images.unsplash.com/photo-1533165989636-b78f3e3d1649?q=80&w=1200&auto=format&fit=crop',['Private boat tour of the Amalfi coastline','Limoncello making in a hilltop farm','Positano hidden beach & cove swimming','Pompeii guided archaeological tour','Ravello Villa Rufolo concert evening'])">
+      <img src="https://images.unsplash.com/photo-1533165989636-b78f3e3d1649?q=80&w=1200&auto=format&fit=crop" alt="Amalfi">
+      <div class="dest-overlay"></div>
+      <span class="dest-badge">New</span>
+      <button class="dest-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+      <div class="dest-info">
+        <div class="dest-region">Italy · Europe</div>
+        <div class="dest-name">Amalfi Coast</div>
+        <div class="dest-meta">
+          <div class="dest-price">From $1,649 <small>/ person</small></div>
+          <div class="dest-rating">★ 4.8</div>
+        </div>
+      </div>
+      <div class="dest-arrow-btn">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="sec exp-section" id="experiences">
+  <div class="sec-header">
+    <div>
+      <div class="sec-eyebrow r">Curated for You</div>
+      <h2 class="sec-title r d1">Unforgettable <em>Experiences</em></h2>
+      <p class="sec-sub r d2">Every journey is a story. We design yours around what moves you.</p>
+    </div>
+    <a href="#" class="view-all-link r">Browse all →</a>
+  </div>
+
+  <div class="exp-tabs r">
+    <button class="exp-tab active" data-cat="all">All</button>
+    <button class="exp-tab" data-cat="adventure">🏔 Adventure</button>
+    <button class="exp-tab" data-cat="luxury">✨ Luxury</button>
+    <button class="exp-tab" data-cat="culture">🏛 Culture</button>
+    <button class="exp-tab" data-cat="nature">🌿 Nature</button>
+    <button class="exp-tab" data-cat="relaxation">🌊 Relaxation</button>
+  </div>
+
+  <div class="exp-grid" id="expGrid"></div>
+</section>
+
+<!-- PARALLAX BANNER -->
+<div class="parallax-banner">
+  <div class="parallax-bg" id="parallaxBg"></div>
+  <div class="parallax-content">
+    <div class="parallax-tag r">🔥 Limited Availability</div>
+    <h2 class="parallax-title r d1">Save Up To<br><em>35% Off</em></h2>
+    <p class="parallax-desc r d2">Unlock our best prices on hand-picked experiences for the coming season. Available for a limited time — for members only.</p>
+    <div class="parallax-acts r d3">
+      <button class="btn-primary" onclick="toast('🎉','Redirecting to sale...')">View Sale Deals →</button>
+      <button class="btn-outline-light" onclick="toast('📧','Opening membership form...')">Become a Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="sec how-section" id="why">
+  <div style="text-align:center;margin-bottom:0">
+    <div class="sec-eyebrow r" style="justify-content:center;display:flex">Simple Process</div>
+    <h2 class="sec-title r d1" style="text-align:center">Your Journey in <em>4 Steps</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step r">
+      <div class="how-num">01</div>
+      <div class="how-icon">🎯</div>
+      <div class="how-title">Tell Us Your Dream</div>
+      <div class="how-desc">Share your travel style, budget, dates and what you want to feel — not just where you want to go. We listen carefully.</div>
+    </div>
+    <div class="how-step r d1">
+      <div class="how-num">02</div>
+      <div class="how-icon">✏️</div>
+      <div class="how-title">We Craft Your Plan</div>
+      <div class="how-desc">Our destination experts build a fully bespoke itinerary within 48 hours — hotels, guides, transfers and hidden gems included.</div>
+    </div>
+    <div class="how-step r d2">
+      <div class="how-num">03</div>
+      <div class="how-icon">✅</div>
+      <div class="how-title">Review & Personalise</div>
+      <div class="how-desc">You review every detail and we refine until it's exactly right. No pressure, no rush — this trip is yours to perfect.</div>
+    </div>
+    <div class="how-step r d3">
+      <div class="how-num">04</div>
+      <div class="how-icon">✈️</div>
+      <div class="how-title">Travel & Enjoy</div>
+      <div class="how-desc">Your dedicated travel concierge is reachable 24/7. All you have to do is arrive — we handle everything else.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section class="sec regions-section" id="regions" style="padding-bottom:90px">
+  <div class="sec-header">
+    <div>
+      <div class="sec-eyebrow r">Explore by Region</div>
+      <h2 class="sec-title r d1">Every Corner <em>of the Earth</em></h2>
+    </div>
+    <a href="#" class="view-all-link r">All regions →</a>
+  </div>
+  <div class="regions-scroll r">
+    <div class="region-card">
+      <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=800&auto=format&fit=crop" alt="Europe">
+      <div class="region-overlay"></div>
+      <div class="region-info">
+        <div class="region-name">Europe</div>
+        <div class="region-count">42 destinations</div>
+        <div class="region-tag-row">
+          <span class="region-tag">History</span>
+          <span class="region-tag">Gastronomy</span>
+          <span class="region-tag">Art</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card">
+      <img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?q=80&w=800&auto=format&fit=crop" alt="Asia">
+      <div class="region-overlay"></div>
+      <div class="region-info">
+        <div class="region-name">Asia</div>
+        <div class="region-count">31 destinations</div>
+        <div class="region-tag-row">
+          <span class="region-tag">Spiritual</span>
+          <span class="region-tag">Cuisine</span>
+          <span class="region-tag">Nature</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card">
+      <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=800&auto=format&fit=crop" alt="Africa">
+      <div class="region-overlay"></div>
+      <div class="region-info">
+        <div class="region-name">Africa</div>
+        <div class="region-count">18 destinations</div>
+        <div class="region-tag-row">
+          <span class="region-tag">Safari</span>
+          <span class="region-tag">Wildlife</span>
+          <span class="region-tag">Desert</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card">
+      <img src="https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=800&auto=format&fit=crop" alt="Americas">
+      <div class="region-overlay"></div>
+      <div class="region-info">
+        <div class="region-name">Americas</div>
+        <div class="region-count">22 destinations</div>
+        <div class="region-tag-row">
+          <span class="region-tag">Adventure</span>
+          <span class="region-tag">Ruins</span>
+          <span class="region-tag">Jungle</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card">
+      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop" alt="Oceania">
+      <div class="region-overlay"></div>
+      <div class="region-info">
+        <div class="region-name">Oceania</div>
+        <div class="region-count">14 destinations</div>
+        <div class="region-tag-row">
+          <span class="region-tag">Beaches</span>
+          <span class="region-tag">Diving</span>
+          <span class="region-tag">Luxury</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card">
+      <img src="https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?q=80&w=800&auto=format&fit=crop" alt="Middle East">
+      <div class="region-overlay"></div>
+      <div class="region-info">
+        <div class="region-name">Middle East</div>
+        <div class="region-count">9 destinations</div>
+        <div class="region-tag-row">
+          <span class="region-tag">Culture</span>
+          <span class="region-tag">Desert</span>
+          <span class="region-tag">Luxury</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec testi-section" id="testimonials">
+  <div style="text-align:center;margin-bottom:0">
+    <div class="sec-eyebrow r" style="display:flex;justify-content:center">Traveller Stories</div>
+    <h2 class="sec-title r d1" style="text-align:center">Words From Those Who <em>Wandered</em></h2>
+  </div>
+  <div class="testi-featured">
+    <div class="testi-main r">
+      <div class="testi-main-text">"WAYFARE completely changed how I think about travel. Our Bali itinerary was so deeply personal — like they'd known us for years. Every detail was a delightful surprise. We came back different people."</div>
+      <div class="testi-main-dest">Bali, Indonesia · 10 Days</div>
+      <div class="testi-main-author">
+        <img class="testi-main-av" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="">
+        <div>
+          <div class="testi-main-name">Priya Sharma</div>
+          <div class="testi-main-role">Interior Designer · Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-side">
+      <div class="testi-card r">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The Santorini trip was flawless. Our private guide knew every hidden alley and secret viewpoint. I've used five agencies — none come close."</div>
+        <div class="testi-dest-chip">📍 Santorini, Greece</div>
+        <div class="testi-author">
+          <img class="testi-av" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="">
+          <div><div class="testi-name">David Chen</div><div class="testi-handle">Entrepreneur · Singapore</div></div>
+        </div>
+      </div>
+      <div class="testi-card r d1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The Northern Lights expedition was the most breathtaking night of my life. Watching the aurora from a dogsled in total silence — nothing prepares you for that."</div>
+        <div class="testi-dest-chip">📍 Tromsø, Norway</div>
+        <div class="testi-author">
+          <img class="testi-av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="">
+          <div><div class="testi-name">Emma Wilson</div><div class="testi-handle">Writer · London</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="nl-section">
+  <div class="nl-left">
+    <div class="nl-eyebrow">Stay Inspired</div>
+    <h2 class="nl-title">The World Is<br><em>Waiting for You</em></h2>
+    <p class="nl-desc">Monthly destination spotlights, hidden gems and members-only deals — delivered to curious travellers worldwide.</p>
+  </div>
+  <div class="nl-right">
+    <div class="nl-perks">
+      <div class="nl-perk">
+        <div class="nl-perk-icon">✓</div>
+        <div class="nl-perk-text"><strong>Early access</strong> to new itineraries before public release</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">✓</div>
+        <div class="nl-perk-text"><strong>Up to 35% off</strong> exclusive member-only deals</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">✓</div>
+        <div class="nl-perk-text"><strong>Monthly guides</strong> with insider tips from our local experts</div>
+      </div>
+    </div>
+    <div class="nl-form">
+      <input type="email" placeholder="your@email.com" id="nlInput">
+      <button onclick="handleNL()">Join Free →</button>
+    </div>
+    <div class="nl-note">50,000+ members · No spam · Unsubscribe anytime</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="f-logo">WAY<span>FARE</span></span>
+      <p class="f-about">Crafting bespoke travel experiences for over 14 years. From iconic landmarks to secret corners of the world — we make every journey unforgettable.</p>
+      <div class="f-socials">
+        <a class="f-soc" href="#">𝕏</a>
+        <a class="f-soc" href="#">📷</a>
+        <a class="f-soc" href="#">in</a>
+        <a class="f-soc" href="#">▶</a>
+        <a class="f-soc" href="#">📌</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#">Europe</a></li>
+        <li><a href="#">Asia Pacific</a></li>
+        <li><a href="#">Africa</a></li>
+        <li><a href="#">The Americas</a></li>
+        <li><a href="#">Middle East</a></li>
+        <li><a href="#">Oceania</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Experiences</h5>
+      <ul>
+        <li><a href="#">Adventure Travel</a></li>
+        <li><a href="#">Luxury Escapes</a></li>
+        <li><a href="#">Cultural Tours</a></li>
+        <li><a href="#">Wildlife Safaris</a></li>
+        <li><a href="#">Honeymoon</a></li>
+        <li><a href="#">Group Travel</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Guides</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Booking Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2026 WAYFARE Travel Agency. All rights reserved.</div>
+    <div class="f-trust">
+      <span class="f-trust-badge">IATA Certified</span>
+      <span class="f-trust-badge">ATOL Protected</span>
+      <span class="f-trust-badge">Tripadvisor #1 2026</span>
+      <span class="f-trust-badge">Which? Recommended</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ──────────────────────────────────────
+   DATA
+────────────────────────────────────── */
+const experiences = [
+  {cat:'adventure',img:'https://images.unsplash.com/photo-1551918120-9739cb430c6d?q=80&w=800&auto=format&fit=crop',label:'Wildlife',loc:'Kenya, Africa',name:'Masai Mara Safari & Lodge',desc:'Witness the Great Migration. Private game drives, luxury tented camps and savanna sunrises that redefine breathtaking.',pills:['Private 4x4','Expert Ranger','Luxury Camp'],price:'$3,499',dur:'8 days'},
+  {cat:'adventure',img:'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=800&auto=format&fit=crop',label:'Alpine',loc:'Swiss Alps, Switzerland',name:'Alpine Trek & Wellness Retreat',desc:'Challenge iconic mountain passes by day, then unwind in thermal baths with panoramic snow-capped views.',pills:['Expert Guide','Spa Access','Cable Car'],price:'$2,899',dur:'7 days'},
+  {cat:'relaxation',img:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop',label:'Relaxation',loc:'Maldives, Indian Ocean',name:'Overwater Villa Escape',desc:'Glass floors over coral reefs, butler service, private snorkelling and sunsets that feel like paintings.',pills:['Overwater Villa','Butler','Reef Tour'],price:'$4,299',dur:'6 days'},
+  {cat:'culture',img:'https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?q=80&w=800&auto=format&fit=crop',label:'Culture',loc:'Marrakech, Morocco',name:'Imperial Cities Cultural Tour',desc:'Ancient medinas, royal palaces, spice souks and hammam rituals. Morocco engages every single sense.',pills:['Local Guide','Hammam','Cooking Class'],price:'$1,599',dur:'9 days'},
+  {cat:'nature',img:'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=800&auto=format&fit=crop',label:'Nature',loc:'Tromsø, Norway',name:'Northern Lights Expedition',desc:'Chase the aurora across frozen fjords. Dogsled rides, reindeer encounters and skies that glow green and violet.',pills:['Aurora Hunt','Dog Sled','Arctic Lodge'],price:'$2,499',dur:'5 days'},
+  {cat:'luxury',img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=800&auto=format&fit=crop',label:'Luxury',loc:'Tuscany, Italy',name:'Private Vineyard & Villa Stay',desc:'Private wine tastings, truffle hunting, Michelin cooking classes and golden-hour views over rolling Tuscan hills.',pills:['Private Villa','Wine Tasting','Truffle Hunt'],price:'$3,799',dur:'7 days'},
+  {cat:'adventure',img:'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=800&auto=format&fit=crop',label:'Luxury',loc:'Dubai, UAE',name:'Desert Luxury Safari',desc:'Dune bashing by day, lavish Bedouin dining under the stars at night. The desert has never felt so indulgent.',pills:['4x4 Dune Drive','Luxury Camp','Stargazing'],price:'$2,199',dur:'4 days'},
+  {cat:'culture',img:'https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=800&auto=format&fit=crop',label:'Cultural',loc:'Athens & Crete, Greece',name:'Ancient Greece Odyssey',desc:'Walk where Socrates walked. The Acropolis, Delphi, Minoan palaces and islands where myth becomes memory.',pills:['Archaeologist Guide','Island Ferry','Museum Access'],price:'$2,099',dur:'11 days'},
+  {cat:'relaxation',img:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?q=80&w=800&auto=format&fit=crop',label:'Wellness',loc:'Ubud, Bali',name:'Balinese Wellness Retreat',desc:'Sunrise yoga, Ayurvedic treatments, meditation with temple priests and jungle walks to hidden waterfalls.',pills:['Daily Yoga','Spa Treatments','Silent Walk'],price:'$1,899',dur:'8 days'},
+];
+
+let activeFilter = 'all';
+
+function renderExperiences(filter){
+  const grid = document.getElementById('expGrid');
+  const filtered = filter==='all' ? experiences : experiences.filter(e=>e.cat===filter);
+  grid.innerHTML = filtered.map(e=>`
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="${e.img}" alt="${e.name}" loading="lazy">
+        <div class="exp-cat-chip">${e.label}</div>
+        <button class="exp-wishlist" onclick="toggleWishlist(this,'${e.name}')">♡</button>
+      </div>
+      <div class="exp-body">
+        <div class="exp-loc">📍 ${e.loc}</div>
+        <div class="exp-name">${e.name}</div>
+        <div class="exp-desc">${e.desc}</div>
+        <div class="exp-pills">${e.pills.map(p=>`<span class="exp-pill">${p}</span>`).join('')}</div>
+        <div class="exp-footer">
+          <div class="exp-price-wrap">
+            <div class="exp-price">${e.price}</div>
+            <small>${e.dur}</small>
+          </div>
+          <button class="exp-book-btn" onclick="toast('✈️','${e.name} booking request sent!')">Book →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.exp-tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.exp-tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    renderExperiences(this.dataset.cat);
+  });
+});
+
+/* ──────────────────────────────────────
+   HERO SLIDESHOW
+────────────────────────────────────── */
+let slideIdx=0, slideTimer;
+const slides = document.querySelectorAll('.hero-slide');
+const inds = document.querySelectorAll('.slide-ind');
+
+function goSlide(i){
+  slides[slideIdx].classList.remove('active');
+  inds[slideIdx].classList.remove('active');
+  slideIdx = i;
+  slides[slideIdx].classList.add('active');
+  inds[slideIdx].classList.add('active');
+  clearInterval(slideTimer);
+  slideTimer = setInterval(()=>goSlide((slideIdx+1)%slides.length),5000);
+}
+slideTimer = setInterval(()=>goSlide((slideIdx+1)%slides.length),5000);
+
+/* ──────────────────────────────────────
+   CURSOR
+────────────────────────────────────── */
+const cur=document.getElementById('cur');
+const curRing=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curRing.style.left=rx+'px';curRing.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.dest-card,.exp-card,.region-card,.testi-card,.how-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('big');curRing.classList.add('big')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('big');curRing.classList.remove('big')});
+});
+
+/* ──────────────────────────────────────
+   SCROLL EFFECTS
+────────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',scrollY>70);
+  // parallax
+  const bg=document.getElementById('parallaxBg');
+  if(bg){
+    const rect=bg.parentElement.getBoundingClientRect();
+    if(rect.top<window.innerHeight && rect.bottom>0){
+      bg.style.transform=`translateY(${rect.top*0.25}px)`;
+    }
+  }
+});
+
+/* ──────────────────────────────────────
+   REVEAL OBSERVER
+────────────────────────────────────── */
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('v');ro.unobserve(e.target)}
+  });
+},{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+/* ──────────────────────────────────────
+   COUNTER ANIMATION
+────────────────────────────────────── */
+const co=new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){
+    document.querySelectorAll('[data-target]').forEach(el=>{
+      const target=parseFloat(el.dataset.target);
+      const suffix=el.dataset.suffix||'+';
+      const isDecimal=target%1!==0;
+      let start=performance.now();
+      const dur=1800;
+      (function tick(now){
+        const p=Math.min((now-start)/dur,1);
+        const ease=1-Math.pow(1-p,3);
+        const val=target*ease;
+        el.textContent=(isDecimal?val.toFixed(1):Math.round(val))+suffix;
+        if(p<1)requestAnimationFrame(tick);
+      })(start);
+    });
+    co.disconnect();
+  }
+},{threshold:.3});
+co.observe(document.querySelector('.stats-section'));
+
+/* ──────────────────────────────────────
+   TOAST
+────────────────────────────────────── */
+let tTimer;
+function toast(icon,msg){
+  clearTimeout(tTimer);
+  document.getElementById('t-icon').textContent=icon;
+  document.getElementById('t-msg').textContent=msg;
+  const el=document.getElementById('toast');
+  el.classList.add('show');
+  tTimer=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+/* ──────────────────────────────────────
+   WISHLIST / FAV TOGGLE
+────────────────────────────────────── */
+function toggleFav(btn){
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+  toast(btn.classList.contains('liked')?'❤️':'💔',
+    btn.classList.contains('liked')?'Added to wishlist':'Removed from wishlist');
+}
+function toggleWishlist(btn,name){
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+  toast(btn.classList.contains('liked')?'❤️':'💔',
+    btn.classList.contains('liked')?`${name} saved!`:'Removed from saves');
+}
+
+/* ──────────────────────────────────────
+   MODAL
+────────────────────────────────────── */
+let currentTitle='';
+function openModal(title,region,desc,dur,price,rating,group,img,highlights){
+  currentTitle=title;
+  document.getElementById('m-img').src=img;
+  document.getElementById('m-region').textContent=region;
+  document.getElementById('m-title').textContent=title;
+  document.getElementById('m-desc').textContent=desc;
+  document.getElementById('m-dur').textContent=dur;
+  document.getElementById('m-price').textContent=price;
+  document.getElementById('m-rating').textContent=rating;
+  document.getElementById('m-group').textContent=group+' ppl';
+  document.getElementById('m-highlights').innerHTML=highlights.map(h=>`
+    <div class="modal-hl"><div class="modal-hl-dot"></div><span>${h}</span></div>
+  `).join('');
+  document.getElementById('moverlay').classList.add('open');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('moverlay').classList.remove('open');
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function bookTrip(){
+  closeModal();
+  toast('🎉',`${currentTitle} booking request sent!`);
+}
+function saveTrip(){
+  toast('❤️',`${currentTitle} saved to wishlist!`);
+}
+
+/* ──────────────────────────────────────
+   NEWSLETTER
+────────────────────────────────────── */
+function handleNL(){
+  const v=document.getElementById('nlInput').value.trim();
+  if(!v||!v.includes('@')){toast('⚠️','Please enter a valid email');return;}
+  document.getElementById('nlInput').value='';
+  toast('✉️','Welcome to the WAYFARE community!');
+}
+
+/* ──────────────────────────────────────
+   PAGE LOADER
+────────────────────────────────────── */
+window.addEventListener('load',()=>{
+  const bar=document.getElementById('loaderBar');
+  bar.style.width='100%';
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('gone');
+    document.body.style.overflow='';
+  },1800);
+});
+document.body.style.overflow='hidden';
+
+/* ── INIT ── */
+renderExperiences('all');
+</script>
+</body>
+</html>
